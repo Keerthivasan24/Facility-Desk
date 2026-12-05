@@ -1,0 +1,66 @@
+.header {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 2rem;
+  background: #fff;
+  border-bottom: 1px solid #e3eaf2;
+}
+
+.application-name {
+  color: #172b4d;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.account {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.identity {
+  display: grid;
+  gap: 0.2rem;
+  text-align: right;
+}
+
+.identity strong {
+  color: #263b57;
+  font-size: 0.85rem;
+}
+
+.identity span {
+  color: #718198;
+  font-size: 0.72rem;
+}
+
+button {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid #d5deea;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #344967;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+button:hover {
+  border-color: #1769d2;
+  color: #1769d2;
+}
+
+@media (max-width: 640px) {
+  .header {
+    min-height: 4rem;
+    padding: 0 1rem;
+  }
+
+  .account {
+    gap: 0.75rem;
+  }
+}

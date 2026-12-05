@@ -1,0 +1,113 @@
+<section class="ticket-page">
+  <header class="page-heading">
+    <div>
+      <h1>Raise Ticket</h1>
+      <p>Tell us what needs attention at your facility.</p>
+    </div>
+  </header>
+
+  <form class="ticket-form" [formGroup]="ticketForm" (ngSubmit)="submit()" novalidate>
+    <div class="form-field">
+      <label for="title">Issue title</label>
+      <input
+        id="title"
+        type="text"
+        formControlName="title"
+        maxlength="120"
+        placeholder="Briefly describe the issue"
+      />
+      <p class="field-help">Use 5 to 120 characters.</p>
+      <p
+        *ngIf="ticketForm.controls.title.touched && ticketForm.controls.title.hasError('required')"
+        class="field-error"
+      >
+        Issue title is required.
+      </p>
+      <p
+        *ngIf="ticketForm.controls.title.touched && ticketForm.controls.title.hasError('minlength')"
+        class="field-error"
+      >
+        Issue title must be at least 5 characters.
+      </p>
+    </div>
+
+    <div class="form-field">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        formControlName="description"
+        rows="5"
+        maxlength="2000"
+        placeholder="Add details that will help us understand the issue"
+      ></textarea>
+      <p class="field-help">Use 10 to 2,000 characters.</p>
+      <p
+        *ngIf="
+          ticketForm.controls.description.touched &&
+          ticketForm.controls.description.hasError('required')
+        "
+        class="field-error"
+      >
+        Description is required.
+      </p>
+      <p
+        *ngIf="
+          ticketForm.controls.description.touched &&
+          ticketForm.controls.description.hasError('minlength')
+        "
+        class="field-error"
+      >
+        Description must be at least 10 characters.
+      </p>
+    </div>
+
+    <div class="form-field">
+      <label for="category">Category</label>
+      <select id="category" formControlName="category">
+        <option [ngValue]="null" disabled>Select a category</option>
+        <option *ngFor="let option of categoryOptions" [ngValue]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+      <p
+        *ngIf="
+          ticketForm.controls.category.touched && ticketForm.controls.category.hasError('required')
+        "
+        class="field-error"
+      >
+        Select a category.
+      </p>
+    </div>
+
+    <div class="form-field">
+      <label for="location">Location</label>
+      <input
+        id="location"
+        type="text"
+        formControlName="location"
+        maxlength="100"
+        placeholder="Enter the facility location"
+      />
+      <p
+        *ngIf="
+          ticketForm.controls.location.touched && ticketForm.controls.location.hasError('required')
+        "
+        class="field-error"
+      >
+        Location is required.
+      </p>
+    </div>
+
+    <p *ngIf="successMessage" class="notice notice-success" role="status">
+      {{ successMessage }}
+    </p>
+    <p *ngIf="errorMessage" class="notice notice-error" role="alert">
+      {{ errorMessage }}
+    </p>
+
+    <div class="form-actions">
+      <a routerLink="/user">Cancel</a>
+      <button type="submit" [disabled]="ticketForm.invalid">Submit ticket</button>
+    </div>
+  </form>
+</section>

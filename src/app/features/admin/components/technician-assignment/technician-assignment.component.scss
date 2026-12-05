@@ -1,0 +1,191 @@
+.assignment-panel {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1.1rem;
+  border: 1px solid #d5deea;
+  border-radius: 0.6rem;
+  background: #f8faff;
+}
+
+.panel-heading,
+.match-heading,
+.panel-actions,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.panel-heading h3,
+.confirmation-dialog h3 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 1rem;
+}
+
+.panel-heading p,
+.confirmation-dialog > p {
+  margin: 0.35rem 0 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.icon-close,
+.secondary-button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d5deea;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #344563;
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.match-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.match-card {
+  display: grid;
+  gap: 0.7rem;
+  padding: 0.85rem;
+  border: 1px solid #e3eaf2;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #344563;
+  text-align: left;
+  cursor: pointer;
+}
+
+.match-card.selected,
+.match-card:hover {
+  border-color: #1769d2;
+}
+
+.match-heading strong {
+  color: #172b4d;
+  font-size: 0.9rem;
+}
+
+.recommendation-badge {
+  padding: 0.2rem 0.4rem;
+  border-radius: 999px;
+  background: #eaf2ff;
+  color: #155fc0;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.match-details {
+  display: grid;
+  gap: 0.35rem;
+  color: #64748b;
+  font-size: 0.76rem;
+}
+
+.select-label {
+  color: #1769d2;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.empty-matches,
+.distance-note {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.panel-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.distance-note {
+  margin-right: auto;
+}
+
+.primary-button {
+  padding: 0.6rem 0.85rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #1769d2;
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.assignment-error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.82rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(23 43 77 / 45%);
+}
+
+.confirmation-dialog {
+  width: min(100%, 430px);
+  padding: 1.25rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(23 43 77 / 20%);
+}
+
+.confirmation-dialog dl {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 0.55rem 0.8rem;
+  margin: 1rem 0;
+  font-size: 0.82rem;
+}
+
+.confirmation-dialog dt {
+  color: #64748b;
+}
+
+.confirmation-dialog dd {
+  margin: 0;
+  color: #172b4d;
+  overflow-wrap: anywhere;
+}
+
+.dialog-actions {
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+@media (max-width: 560px) {
+  .panel-heading {
+    align-items: flex-start;
+  }
+
+  .panel-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .distance-note {
+    margin: 0;
+  }
+}

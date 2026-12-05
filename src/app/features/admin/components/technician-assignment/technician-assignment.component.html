@@ -1,0 +1,106 @@
+<section class="assignment-panel" aria-labelledby="assignment-panel-title">
+  <header class="panel-heading">
+    <div>
+      <h3 id="assignment-panel-title">Assign a technician</h3>
+      <p>Matches are filtered by skill and availability, then sorted by mock distance.</p>
+    </div>
+    <button
+      type="button"
+      class="icon-close"
+      aria-label="Close assignment panel"
+      (click)="closePanel()"
+    >
+      Close
+    </button>
+  </header>
+
+  <p *ngIf="errorMessage" class="assignment-error" role="alert">{{ errorMessage }}</p>
+
+  <div *ngIf="matches.length > 0; else noMatches" class="match-list">
+    <button
+      *ngFor="let match of matches"
+      type="button"
+      class="match-card"
+      [class.selected]="selectedTechnicianId === match.technician.id"
+      [attr.aria-pressed]="selectedTechnicianId === match.technician.id"
+      (click)="selectTechnician(match)"
+    >
+      <span class="match-heading">
+        <strong>{{ match.technician.name }}</strong>
+        <span *ngIf="match.technician.id === recommendedTechnicianId" class="recommendation-badge">
+          Nearest match
+        </span>
+      </span>
+      <span class="match-details">
+        <span>Skill: {{ ticket.category }}</span>
+        <span>Base: {{ match.technician.location }}</span>
+        <span>Availability: {{ match.technician.availability }}</span>
+        <span>Estimated mock distance: {{ getDistanceLabel(match.distance) }}</span>
+      </span>
+      <span class="select-label">{{
+        selectedTechnicianId === match.technician.id ? 'Selected' : 'Select'
+      }}</span>
+    </button>
+  </div>
+
+  <ng-template #noMatches>
+    <p class="empty-matches">
+      No active, available technicians match the {{ ticket.category }} category.
+    </p>
+  </ng-template>
+
+  <footer class="panel-actions">
+    <span class="distance-note"
+      >Distances are mock coordinate units, not GPS or road distances.</span
+    >
+    <button
+      type="button"
+      class="primary-button"
+      [disabled]="!selectedMatch"
+      (click)="reviewAssignment()"
+    >
+      Review assignment
+    </button>
+  </footer>
+
+  <div *ngIf="showConfirmation && selectedMatch as selected" class="modal-backdrop">
+    <section
+      class="confirmation-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="assignment-confirmation-title"
+    >
+      <h3 id="assignment-confirmation-title">Confirm assignment</h3>
+      <p>Please confirm the technician for this ticket.</p>
+      <dl>
+        <dt>Ticket</dt>
+        <dd>{{ ticket.id }}</dd>
+        <dt>Title</dt>
+        <dd>{{ ticket.title }}</dd>
+        <dt>Technician</dt>
+        <dd>{{ selected.technician.name }}</dd>
+        <dt>Mock distance</dt>
+        <dd>{{ getDistanceLabel(selected.distance) }}</dd>
+      </dl>
+      <p *ngIf="errorMessage" class="assignment-error" role="alert">{{ errorMessage }}</p>
+      <div class="dialog-actions">
+        <button
+          type="button"
+          class="secondary-button"
+          [disabled]="isSubmitting"
+          (click)="closeConfirmation()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="primary-button"
+          [disabled]="isSubmitting"
+          (click)="confirmAssignment()"
+        >
+          {{ isSubmitting ? 'Assigning…' : 'Confirm assignment' }}
+        </button>
+      </div>
+    </section>
+  </div>
+</section>

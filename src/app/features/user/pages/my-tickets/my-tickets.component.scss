@@ -1,0 +1,95 @@
+.tickets-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 1.5rem;
+}
+
+.page-heading p {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+}
+
+.primary-link {
+  padding: 0.7rem 1rem;
+  border-radius: 0.4rem;
+  background: #1769d2;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tickets-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e3eaf2;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 43 77 / 4%);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 2rem 1.25rem;
+  color: #718198;
+  font-size: 0.9rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th,
+td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #edf1f6;
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+th {
+  background: #f8fafd;
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+td {
+  color: #344967;
+}
+
+td a {
+  color: #1769d2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

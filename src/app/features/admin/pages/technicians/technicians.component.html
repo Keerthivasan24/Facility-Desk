@@ -1,0 +1,181 @@
+<section class="technician-directory">
+  <header class="page-heading">
+    <div>
+      <h1>Technicians</h1>
+      <p>Manage technician profiles, skills, availability, and assignment history.</p>
+    </div>
+    <button type="button" class="primary-button" (click)="openAddForm()">Add technician</button>
+  </header>
+
+  <p *ngIf="successMessage" class="feedback success-message" role="status">{{ successMessage }}</p>
+  <p *ngIf="errorMessage" class="feedback error-message" role="alert">{{ errorMessage }}</p>
+
+  <section *ngIf="showForm" class="form-card">
+    <header class="section-heading">
+      <h2>{{ editingTechnicianId ? 'Edit technician' : 'Add technician' }}</h2>
+    </header>
+    <form [formGroup]="form" (ngSubmit)="saveTechnician()" novalidate>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="technician-name">Name</label>
+          <input id="technician-name" formControlName="name" maxlength="80" />
+          <small *ngIf="form.controls.name.touched && form.controls.name.hasError('required')">
+            Name is required.
+          </small>
+        </div>
+        <div class="form-field">
+          <label for="technician-phone">Phone number</label>
+          <input id="technician-phone" formControlName="phone" maxlength="40" />
+          <small *ngIf="form.controls.phone.touched && form.controls.phone.hasError('required')">
+            Phone number is required.
+          </small>
+        </div>
+        <div class="form-field">
+          <label for="technician-location">Base location</label>
+          <select id="technician-location" formControlName="location">
+            <option value="">Select a facility location</option>
+            <option *ngFor="let location of locations" [value]="location.name">
+              {{ location.name }}
+            </option>
+          </select>
+          <small
+            *ngIf="form.controls.location.touched && form.controls.location.hasError('required')"
+          >
+            Select a base location.
+          </small>
+        </div>
+        <div class="form-field">
+          <label for="technician-availability">Availability</label>
+          <select id="technician-availability" formControlName="availability">
+            <option *ngFor="let availability of availabilityOptions" [value]="availability">
+              {{ availability }}
+            </option>
+          </select>
+        </div>
+        <fieldset class="category-field">
+          <legend>Skills / categories</legend>
+          <div class="category-options">
+            <label *ngFor="let category of categories">
+              <input
+                type="checkbox"
+                [checked]="form.controls.categories.value.includes(category)"
+                (change)="toggleCategory(category, $event)"
+              />
+              {{ category }}
+            </label>
+          </div>
+          <small
+            *ngIf="
+              form.controls.categories.touched && form.controls.categories.hasError('required')
+            "
+          >
+            Select at least one skill.
+          </small>
+        </fieldset>
+        <label class="active-toggle">
+          <input type="checkbox" formControlName="isActive" />
+          Active technician
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="secondary-button" (click)="cancelForm()">Cancel</button>
+        <button type="submit" class="primary-button" [disabled]="form.invalid">
+          {{ editingTechnicianId ? 'Save changes' : 'Add technician' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="directory-card">
+    <header class="section-heading">
+      <h2>Technician directory</h2>
+      <span>{{ technicians.length }} technicians</span>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Skills</th>
+            <th>Base location</th>
+            <th>Availability</th>
+            <th>Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let technician of technicians">
+            <td data-label="Name">
+              <strong>{{ technician.name }}</strong>
+            </td>
+            <td data-label="Phone">{{ technician.phone }}</td>
+            <td data-label="Skills">
+              <span *ngFor="let category of technician.categories" class="skill-badge">
+                {{ category }}
+              </span>
+            </td>
+            <td data-label="Base location">{{ technician.location }}</td>
+            <td data-label="Availability">
+              <span
+                class="availability-badge"
+                [ngClass]="getAvailabilityClass(technician.availability)"
+              >
+                {{ technician.availability }}
+              </span>
+            </td>
+            <td data-label="Active">
+              <span class="active-badge" [class.inactive]="!technician.isActive">
+                {{ technician.isActive ? 'Active' : 'Inactive' }}
+              </span>
+            </td>
+            <td data-label="Actions" class="row-actions">
+              <button type="button" (click)="editTechnician(technician)">Edit</button>
+              <button type="button" (click)="toggleActive(technician)">
+                {{ technician.isActive ? 'Deactivate' : 'Activate' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="technicians.length === 0">
+            <td colspan="7" class="empty-state">No technicians have been added.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="directory-card history-card">
+    <header class="section-heading">
+      <div>
+        <h2>Assignment history</h2>
+        <p>Previously recorded technician assignments.</p>
+      </div>
+      <span>{{ assignments.length }} records</span>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Assignment ID</th>
+            <th>Ticket ID</th>
+            <th>Technician</th>
+            <th>Assigned by</th>
+            <th>Assigned date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let assignment of assignments">
+            <td data-label="Assignment ID">{{ assignment.id }}</td>
+            <td data-label="Ticket ID">{{ assignment.ticketId }}</td>
+            <td data-label="Technician">{{ getTechnicianName(assignment.technicianId) }}</td>
+            <td data-label="Assigned by">{{ assignment.assignedBy }}</td>
+            <td data-label="Assigned date">{{ assignment.assignedAt | date: 'medium' }}</td>
+          </tr>
+          <tr *ngIf="assignments.length === 0">
+            <td colspan="5" class="empty-state">No assignments have been recorded yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

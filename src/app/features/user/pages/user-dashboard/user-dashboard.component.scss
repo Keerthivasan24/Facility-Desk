@@ -1,0 +1,157 @@
+.dashboard-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.page-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-heading h1,
+.section-heading h2 {
+  margin: 0;
+  color: #172b4d;
+}
+
+.page-heading h1 {
+  font-size: 1.5rem;
+}
+
+.page-heading p,
+.section-heading p {
+  margin: 0.4rem 0 0;
+  color: #64748b;
+}
+
+.primary-link {
+  padding: 0.7rem 1rem;
+  border-radius: 0.4rem;
+  background: #1769d2;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.primary-link:hover {
+  background: #1259b7;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.summary-card,
+.recent-card {
+  border: 1px solid #e3eaf2;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 43 77 / 4%);
+}
+
+.summary-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+}
+
+.summary-card span {
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.summary-card strong {
+  color: #172b4d;
+  font-size: 1.8rem;
+}
+
+.recent-card {
+  padding: 1.5rem;
+}
+
+.section-heading {
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  font-size: 1.1rem;
+}
+
+.section-heading > a {
+  color: #1769d2;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.recent-list {
+  display: grid;
+}
+
+.recent-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid #edf1f6;
+  color: inherit;
+  text-decoration: none;
+}
+
+.recent-ticket:hover .ticket-title {
+  color: #1769d2;
+}
+
+.ticket-title {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ticket-date,
+.empty-state {
+  color: #718198;
+  font-size: 0.85rem;
+}
+
+.empty-state {
+  margin: 1rem 0 0;
+}
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .page-heading,
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .page-heading {
+    flex-direction: column;
+  }
+
+  .recent-card {
+    padding: 1rem;
+  }
+
+  .recent-ticket {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .ticket-date {
+    display: none;
+  }
+}

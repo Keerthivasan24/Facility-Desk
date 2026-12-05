@@ -1,59 +1,29 @@
-# Ticketz
+# Facility Service Desk
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+An Angular 22 prototype using the traditional NgModule architecture. `AppModule`
+bootstraps the application, while the authentication, user, and admin features
+are loaded through separate lazy-loaded feature modules.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run and build
 
 ```bash
-ng generate component component-name
+npm start
+npm run build
+npm test -- --watch=false
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Demo sign-in
 
-```bash
-ng generate --help
-```
+- Admin: `admin@facility.com` / `admin123`
+- User: `user@facility.com` / `user123`
 
-## Building
+Authentication is frontend-only and stored in LocalStorage for this prototype.
+The route guard sends unauthenticated visitors to `/login`, and limits each
+authenticated role to its own portal (`/admin` or `/user`).
 
-To build the project run:
+## Core data
 
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Tickets, technicians, assignments, and mock notifications are stored as JSON
+collections through the CoreModule's `StorageService`. Technician demo records
+are seeded once when the technician collection is absent; tickets are not seeded.
+Notification records begin as `PENDING` and do not send SMS or WhatsApp messages.

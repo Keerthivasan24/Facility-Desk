@@ -1,0 +1,32 @@
+<section class="admin-dashboard">
+  <header class="page-heading">
+    <div>
+      <h1>Admin Dashboard</h1>
+      <p>Monitor service requests across the facility.</p>
+    </div>
+    <a routerLink="/admin/tickets">Open ticket board</a>
+  </header>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span>Total Tickets</span>
+      <strong>{{ totalTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Open</span>
+      <strong>{{ openTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Assigned</span>
+      <strong>{{ assignedTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>In Progress</span>
+      <strong>{{ inProgressTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Resolved</span>
+      <strong>{{ resolvedTickets }}</strong>
+    </article>
+  </div>
+</section>

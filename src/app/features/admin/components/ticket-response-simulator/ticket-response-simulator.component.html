@@ -1,0 +1,129 @@
+<section class="response-simulator" aria-labelledby="simulator-title">
+  <header class="simulator-heading">
+    <div>
+      <span class="demo-label">DEMO RESPONSE SIMULATOR</span>
+      <h3 id="simulator-title">Technician conversation</h3>
+    </div>
+    <span *ngIf="currentTicket" class="status-badge" [ngClass]="getStatusClass(currentTicket.status)">
+      {{ getStatusLabel(currentTicket.status) }}
+    </span>
+  </header>
+
+  <div *ngIf="currentTicket as ticket" class="ticket-summary">
+    <strong>{{ ticket.title }}</strong>
+    <span>{{ ticket.id }} · {{ ticket.category }} · {{ ticket.priority }}</span>
+    <span>{{ ticket.location }}</span>
+    <span>Assigned technician: {{ technician?.name ?? 'Technician unavailable' }}</span>
+  </div>
+
+  <article *ngIf="outgoingPreviewMessage" class="outgoing-preview">
+    <span>DEMO outgoing WhatsApp notification</span>
+    <p>{{ outgoingPreviewMessage }}</p>
+  </article>
+
+  <div class="conversation" aria-label="Chronological response history">
+    <article
+      *ngFor="let entry of conversation"
+      class="message-bubble"
+      [ngClass]="entry.direction"
+    >
+      <strong>{{ entry.actor }}</strong>
+      <p>{{ entry.message }}</p>
+      <ng-container *ngIf="entry.response as response">
+        <p *ngIf="response.reason" class="response-extra">
+          <strong>Reason:</strong> {{ response.reason }}
+        </p>
+        <p *ngIf="response.completionNotes" class="response-extra">
+          <strong>Completion notes:</strong> {{ response.completionNotes }}
+        </p>
+      </ng-container>
+      <time>{{ entry.timestamp | date: 'medium' }}</time>
+    </article>
+    <p *ngIf="conversation.length === 0" class="empty-history">
+      No messages have been recorded for this ticket.
+    </p>
+  </div>
+
+  <p *ngIf="errorMessage" class="simulator-error" role="alert">{{ errorMessage }}</p>
+  <p *ngIf="resolutionMessage" class="resolution-notice" role="status">{{ resolutionMessage }}</p>
+
+  <section *ngIf="canStartWork" class="response-actions">
+    <p>Simulate the assigned technician’s response:</p>
+    <button
+      id="simulate-start-work"
+      type="button"
+      class="primary-button"
+      [disabled]="isSubmitting"
+      (click)="startWork()"
+    >
+      START WORK
+    </button>
+  </section>
+
+  <section *ngIf="canRespondToWork" class="response-actions">
+    <label for="completion-notes">Completion notes (optional)</label>
+    <textarea
+      id="completion-notes"
+      [formControl]="completionNotesControl"
+      rows="3"
+      placeholder="Add notes for the admin’s resolution review"
+    ></textarea>
+    <button
+      id="simulate-work-completed"
+      type="button"
+      class="primary-button"
+      [disabled]="isSubmitting"
+      (click)="completeWork()"
+    >
+      WORK COMPLETED
+    </button>
+
+    <button
+      *ngIf="!showUnableReasonForm"
+      type="button"
+      class="secondary-button"
+      [disabled]="isSubmitting"
+      (click)="showUnableReasonForm = true"
+    >
+      UNABLE TO COMPLETE
+    </button>
+
+    <div *ngIf="showUnableReasonForm" class="unable-form">
+      <label for="unable-reason">Reason for not completing</label>
+      <select id="unable-reason" [formControl]="reasonControl">
+        <option value="">Select a reason</option>
+        <option *ngFor="let reason of reasonOptions" [value]="reason">{{ reason }}</option>
+      </select>
+      <input
+        *ngIf="reasonControl.value === 'Other'"
+        type="text"
+        [formControl]="otherReasonControl"
+        placeholder="Enter the reason"
+      />
+      <p *ngIf="reasonControl.touched && reasonControl.invalid" class="simulator-error">
+        Select a reason before submitting.
+      </p>
+      <div class="unable-actions">
+        <button type="button" class="secondary-button" (click)="showUnableReasonForm = false">
+          Cancel
+        </button>
+        <button
+          id="simulate-unable-to-complete"
+          type="button"
+          class="primary-button"
+          [disabled]="isSubmitting"
+          (click)="submitUnableToComplete()"
+        >
+          Submit response
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <p *ngIf="currentTicket?.status === 'ON_HOLD'" class="follow-up-notice">
+    Ticket is on hold. Admin follow-up or technician reassignment is available from the ticket details.
+  </p>
+  <p *ngIf="currentTicket?.status === 'RESOLVED'" class="follow-up-notice">
+    Work is resolved. Review the completion notes and use Close Ticket when verified.
+  </p>
+</section>

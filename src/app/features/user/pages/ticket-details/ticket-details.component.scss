@@ -1,0 +1,105 @@
+.details-page {
+  display: grid;
+  gap: 1rem;
+}
+
+.back-link {
+  width: fit-content;
+  color: #1769d2;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.ticket-reference {
+  margin: 0 0 0.35rem;
+  color: #718198;
+  font-size: 0.8rem;
+}
+
+.details-card {
+  padding: 1.75rem;
+  border: 1px solid #e3eaf2;
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(23 43 77 / 4%);
+}
+
+.details-card h2 {
+  margin: 0 0 0.75rem;
+  color: #172b4d;
+  font-size: 1.05rem;
+}
+
+.description {
+  margin: 0;
+  color: #53647b;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.75rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #edf1f6;
+}
+
+.details-grid div {
+  min-width: 0;
+}
+
+dt {
+  margin-bottom: 0.4rem;
+  color: #718198;
+  font-size: 0.78rem;
+}
+
+dd {
+  margin: 0;
+  color: #344967;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.empty-state h1 {
+  margin: 0 0 0.5rem;
+  color: #172b4d;
+  font-size: 1.3rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .details-card {
+    padding: 1.1rem;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}

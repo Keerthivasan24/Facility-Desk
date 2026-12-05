@@ -1,0 +1,56 @@
+<section class="dashboard-page">
+  <header class="page-heading">
+    <div>
+      <h1>User Dashboard</h1>
+      <p>Track your facility service requests at a glance.</p>
+    </div>
+    <a class="primary-link" routerLink="/user/create-ticket">Raise a ticket</a>
+  </header>
+
+  <div class="summary-grid">
+    <article class="summary-card">
+      <span>Total Tickets</span>
+      <strong>{{ totalTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Open Tickets</span>
+      <strong>{{ openTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>In Progress Tickets</span>
+      <strong>{{ inProgressTickets }}</strong>
+    </article>
+    <article class="summary-card">
+      <span>Resolved Tickets</span>
+      <strong>{{ resolvedTickets }}</strong>
+    </article>
+  </div>
+
+  <section class="recent-card">
+    <div class="section-heading">
+      <div>
+        <h2>Recent tickets</h2>
+        <p>Your latest service requests.</p>
+      </div>
+      <a routerLink="/user/tickets">View all</a>
+    </div>
+
+    <div *ngIf="recentTickets.length; else emptyRecent" class="recent-list">
+      <a
+        *ngFor="let ticket of recentTickets"
+        class="recent-ticket"
+        [routerLink]="['/user/tickets', ticket.id]"
+      >
+        <span class="ticket-title">{{ ticket.title }}</span>
+        <span class="ticket-date">{{ ticket.createdAt | date: 'mediumDate' }}</span>
+        <span class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+          {{ getStatusLabel(ticket.status) }}
+        </span>
+      </a>
+    </div>
+
+    <ng-template #emptyRecent>
+      <p class="empty-state">You haven’t created any tickets yet.</p>
+    </ng-template>
+  </section>
+</section>

@@ -1,0 +1,99 @@
+.sidebar {
+  box-sizing: border-box;
+  display: flex;
+  width: 250px;
+  flex: 0 0 250px;
+  flex-direction: column;
+  padding: 1.5rem 1rem;
+  background: #fff;
+  border-right: 1px solid #e3eaf2;
+}
+
+.brand-mark {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: #e9f1ff;
+  color: #1769d2;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sidebar-heading {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.75rem 0 2rem;
+}
+
+.eyebrow {
+  color: #718198;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.sidebar-heading strong {
+  font-size: 1rem;
+}
+
+nav {
+  display: grid;
+  gap: 0.35rem;
+}
+
+a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0 0.75rem;
+  border-radius: 0.45rem;
+  color: #53647b;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+a:hover {
+  background: #f4f7fb;
+  color: #1769d2;
+}
+
+a.active {
+  background: #eaf2ff;
+  color: #155fc0;
+  font-weight: 600;
+}
+
+.nav-indicator {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+@media (max-width: 640px) {
+  .sidebar {
+    width: 100%;
+    flex: auto;
+    padding: 0.75rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid #e3eaf2;
+  }
+
+  .brand-mark,
+  .sidebar-heading {
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  a {
+    min-height: 2.4rem;
+  }
+}

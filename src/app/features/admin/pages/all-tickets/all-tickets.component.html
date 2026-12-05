@@ -1,0 +1,246 @@
+<section class="ticket-management">
+  <header class="page-heading">
+    <div>
+      <h1>All Tickets</h1>
+      <p>Review and manage requests across all facility categories.</p>
+    </div>
+    <span class="ticket-count">{{ tickets.length }} total</span>
+  </header>
+
+  <div class="kanban-board" aria-label="Ticket board">
+    <section
+      *ngFor="let column of columns"
+      class="kanban-column"
+      [attr.data-status]="column.status"
+    >
+      <header class="column-heading">
+        <h2>{{ column.label }}</h2>
+        <span>{{ getTicketsForStatus(column.status).length }}</span>
+      </header>
+
+      <div class="column-content">
+        <button
+          *ngFor="let ticket of getTicketsForStatus(column.status)"
+          type="button"
+          class="ticket-card"
+          [class.selected]="selectedTicket?.id === ticket.id"
+          [attr.aria-label]="'View ticket ' + ticket.id + ' details'"
+          (click)="selectTicket(ticket)"
+        >
+          <span class="ticket-card-top">
+            <span class="ticket-id">{{ ticket.id }}</span>
+            <span class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+              {{ getStatusLabel(ticket.status) }}
+            </span>
+          </span>
+          <strong class="ticket-title">{{ ticket.title }}</strong>
+          <span class="ticket-card-meta">
+            <span>{{ ticket.category }}</span>
+            <span class="priority-badge" [ngClass]="getPriorityClass(ticket.priority)">
+              {{ ticket.priority }}
+            </span>
+          </span>
+          <span class="ticket-card-meta">
+            <span>{{ ticket.location }}</span>
+            <span>{{ ticket.createdAt | date: 'mediumDate' }}</span>
+          </span>
+        </button>
+        <p *ngIf="getTicketsForStatus(column.status).length === 0" class="empty-column">
+          No tickets
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <section class="closed-section">
+    <button
+      type="button"
+      class="closed-toggle"
+      [attr.aria-expanded]="showClosedTickets"
+      (click)="showClosedTickets = !showClosedTickets"
+    >
+      <span>Closed tickets</span>
+      <span class="closed-count">{{ closedTickets.length }}</span>
+      <span class="toggle-label">{{ showClosedTickets ? 'Hide' : 'View' }}</span>
+    </button>
+    <div *ngIf="showClosedTickets" class="closed-list">
+      <button
+        *ngFor="let ticket of closedTickets"
+        type="button"
+        class="ticket-card closed-ticket-card"
+        [class.selected]="selectedTicket?.id === ticket.id"
+        [attr.aria-label]="'View ticket ' + ticket.id + ' details'"
+        (click)="selectTicket(ticket)"
+      >
+        <span class="ticket-card-top">
+          <span class="ticket-id">{{ ticket.id }}</span>
+          <span class="status-badge status-closed">Closed</span>
+        </span>
+        <strong class="ticket-title">{{ ticket.title }}</strong>
+        <span class="ticket-card-meta">
+          <span>{{ ticket.category }}</span>
+          <span class="priority-badge" [ngClass]="getPriorityClass(ticket.priority)">
+            {{ ticket.priority }}
+          </span>
+        </span>
+        <span class="ticket-card-meta">
+          <span>{{ ticket.location }}</span>
+          <span>{{ ticket.createdAt | date: 'mediumDate' }}</span>
+        </span>
+      </button>
+      <p *ngIf="closedTickets.length === 0" class="closed-empty">
+        There are no closed tickets yet.
+      </p>
+    </div>
+  </section>
+
+  <section
+    *ngIf="selectedTicket as ticket"
+    class="details-card"
+    aria-labelledby="ticket-details-title"
+  >
+    <header class="details-heading">
+      <div>
+        <p class="eyebrow">Ticket details</p>
+        <h2 id="ticket-details-title">{{ ticket.title }}</h2>
+        <span class="ticket-id">{{ ticket.id }}</span>
+      </div>
+      <button
+        type="button"
+        class="close-button"
+        aria-label="Close ticket details"
+        (click)="closeDetails()"
+      >
+        Close
+      </button>
+    </header>
+
+    <p *ngIf="successMessage" class="feedback success-message" role="status">
+      {{ successMessage }}
+    </p>
+    <p *ngIf="errorMessage" class="feedback error-message" role="alert">
+      {{ errorMessage }}
+    </p>
+
+    <div class="details-grid">
+      <div class="detail-field description-field">
+        <span>Description</span>
+        <p>{{ ticket.description }}</p>
+      </div>
+      <div class="detail-field">
+        <span>Category</span>
+        <strong>{{ ticket.category }}</strong>
+      </div>
+      <div class="detail-field">
+        <span>Location</span>
+        <strong>{{ ticket.location }}</strong>
+      </div>
+      <div class="detail-field">
+        <span>Created</span>
+        <strong>{{ ticket.createdAt | date: 'medium' }}</strong>
+      </div>
+      <div class="detail-field">
+        <span>Last updated</span>
+        <strong>{{ ticket.updatedAt | date: 'medium' }}</strong>
+      </div>
+      <div class="detail-field">
+        <span>Assigned technician</span>
+        <strong>{{ getAssignedTechnicianName(ticket) }}</strong>
+      </div>
+      <div class="detail-field">
+        <span>Current status</span>
+        <strong class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+          {{ getStatusLabel(ticket.status) }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="admin-controls">
+      <div class="control-group">
+        <label for="ticket-priority">Priority</label>
+        <div class="control-row">
+          <select id="ticket-priority" [formControl]="priorityControl">
+            <option *ngFor="let priority of priorities" [value]="priority">
+              {{ priority | titlecase }}
+            </option>
+          </select>
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="priorityControl.value === ticket.priority"
+            (click)="savePriority()"
+          >
+            Save priority
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="ticket-next-status">Update status</label>
+        <div *ngIf="allowedNextStatuses.length > 0; else noStatusTransition" class="control-row">
+          <select id="ticket-next-status" [formControl]="nextStatusControl">
+            <option *ngFor="let status of allowedNextStatuses" [value]="status">
+              {{ getStatusLabel(status) }}
+            </option>
+          </select>
+          <button
+            type="button"
+            class="primary-button"
+            [disabled]="!nextStatusControl.value"
+            (click)="updateStatus()"
+          >
+            Update status
+          </button>
+        </div>
+        <ng-template #noStatusTransition>
+          <p class="no-transition">No further status transitions are available.</p>
+        </ng-template>
+      </div>
+
+      <div class="control-group assignment-control">
+        <span class="control-label">Technician assignment</span>
+        <button
+          *ngIf="canAssignTechnician(ticket)"
+          type="button"
+          class="primary-button"
+          (click)="assignmentPanelOpen = true"
+        >
+          {{ ticket.assignedTo ? 'Reassign technician' : 'Assign technician' }}
+        </button>
+        <span *ngIf="!canAssignTechnician(ticket)" class="no-transition">
+          This ticket is already assigned or cannot be assigned in its current state.
+        </span>
+      </div>
+      <div *ngIf="ticket.status === 'RESOLVED'" class="control-group">
+        <span class="control-label">Ticket closure</span>
+        <button
+          type="button"
+          class="primary-button close-ticket-button"
+          (click)="openCloseConfirmation(ticket)"
+        >
+          Close ticket
+        </button>
+      </div>
+    </div>
+
+    <app-technician-assignment
+      *ngIf="assignmentPanelOpen"
+      [ticket]="ticket"
+      (assignmentCompleted)="assignmentCompleted($event)"
+      (closed)="assignmentPanelOpen = false"
+    ></app-technician-assignment>
+
+    <app-ticket-response-simulator
+      *ngIf="ticket.assignedTo"
+      [ticket]="ticket"
+    ></app-ticket-response-simulator>
+
+    <app-ticket-closure-dialog
+      *ngIf="closeConfirmationOpen"
+      [ticket]="ticket"
+      [completionNotes]="getCompletionNotes(ticket.id)"
+      (confirmed)="ticketClosed($event)"
+      (cancelled)="cancelCloseConfirmation()"
+    ></app-ticket-closure-dialog>
+  </section>
+</section>

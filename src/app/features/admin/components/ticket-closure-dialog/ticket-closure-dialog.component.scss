@@ -1,0 +1,81 @@
+.closure-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(23 43 77 / 45%);
+}
+
+.closure-dialog {
+  width: min(100%, 430px);
+  padding: 1.25rem;
+  border-radius: 0.65rem;
+  background: #fff;
+  box-shadow: 0 12px 40px rgb(23 43 77 / 20%);
+}
+
+.closure-dialog h3 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 1rem;
+}
+
+.closure-dialog > p {
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.closure-dialog dl {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.closure-dialog dt {
+  color: #64748b;
+}
+
+.closure-dialog dd {
+  margin: 0;
+  color: #172b4d;
+  overflow-wrap: anywhere;
+}
+
+.closure-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d5deea;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #344563;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-button {
+  border-color: #1769d2;
+  background: #1769d2;
+  color: #fff;
+}
+
+.primary-button:disabled,
+.secondary-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #b42318;
+  font-size: 0.8rem;
+}

@@ -1,0 +1,33 @@
+<div class="closure-backdrop">
+  <section
+    class="closure-dialog"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="close-ticket-title"
+  >
+    <h3 id="close-ticket-title">Confirm ticket closure</h3>
+    <p>Review the completion details before closing this ticket.</p>
+    <dl>
+      <dt>Ticket</dt>
+      <dd>{{ ticket.id }}</dd>
+      <dt>Issue</dt>
+      <dd>{{ ticket.title }}</dd>
+      <dt>Completion notes</dt>
+      <dd>{{ completionNotes }}</dd>
+    </dl>
+    <p *ngIf="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
+    <div class="closure-actions">
+      <button type="button" class="secondary-button" [disabled]="isSubmitting" (click)="cancel()">
+        Cancel
+      </button>
+      <button
+        type="button"
+        class="primary-button"
+        [disabled]="isSubmitting"
+        (click)="confirmClose()"
+      >
+        Confirm close
+      </button>
+    </div>
+  </section>
+</div>

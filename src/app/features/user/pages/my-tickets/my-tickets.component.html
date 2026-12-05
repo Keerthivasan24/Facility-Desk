@@ -1,0 +1,48 @@
+<section class="tickets-page">
+  <header class="page-heading">
+    <div>
+      <h1>My Tickets</h1>
+      <p>Review and track the service requests you have created.</p>
+    </div>
+    <a class="primary-link" routerLink="/user/create-ticket">Raise a ticket</a>
+  </header>
+
+  <section class="tickets-card">
+    <p *ngIf="tickets.length === 0" class="empty-state">
+      You don’t have any tickets yet. Raise a ticket when you need facility support.
+    </p>
+
+    <div *ngIf="tickets.length > 0" class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Ticket ID</th>
+            <th>Issue</th>
+            <th>Category</th>
+            <th>Location</th>
+            <th>Created</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ticket of tickets">
+            <td>
+              <a [routerLink]="['/user/tickets', ticket.id]">
+                {{ ticket.id }}
+              </a>
+            </td>
+            <td>{{ ticket.title }}</td>
+            <td>{{ ticket.category | titlecase }}</td>
+            <td>{{ ticket.location }}</td>
+            <td>{{ ticket.createdAt | date: 'mediumDate' }}</td>
+            <td>
+              <span class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+                {{ getStatusLabel(ticket.status) }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

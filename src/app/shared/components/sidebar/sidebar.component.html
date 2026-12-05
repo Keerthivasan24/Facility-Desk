@@ -1,0 +1,20 @@
+<aside class="sidebar">
+  <div class="brand-mark" aria-hidden="true">F</div>
+  <div class="sidebar-heading">
+    <span class="eyebrow">FACILITY</span>
+    <strong>Service Desk</strong>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <a
+      *ngFor="let item of navigationItems"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: item.exact }"
+      ariaCurrentWhenActive="page"
+    >
+      <span class="nav-indicator" aria-hidden="true"></span>
+      {{ item.label }}
+    </a>
+  </nav>
+</aside>

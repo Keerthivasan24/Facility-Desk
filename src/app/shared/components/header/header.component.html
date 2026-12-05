@@ -1,0 +1,10 @@
+<header class="header">
+  <div class="application-name">Facility Service Desk</div>
+  <div class="account">
+    <div class="identity">
+      <strong>{{ currentUser?.name }}</strong>
+      <span>{{ currentUser?.role }}</span>
+    </div>
+    <button type="button" (click)="logout()">Log out</button>
+  </div>
+</header>

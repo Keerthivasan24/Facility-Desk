@@ -1,0 +1,51 @@
+<section class="details-page">
+  <a class="back-link" routerLink="/user/tickets">← Back to My Tickets</a>
+
+  <ng-container *ngIf="ticket; else ticketNotFound">
+    <header class="page-heading">
+      <div>
+        <p class="ticket-reference">Ticket {{ ticket.id }}</p>
+        <h1>{{ ticket.title }}</h1>
+      </div>
+      <span class="status-badge" [ngClass]="getStatusClass(ticket.status)">
+        {{ getStatusLabel(ticket.status) }}
+      </span>
+    </header>
+
+    <article class="details-card">
+      <h2>Issue details</h2>
+      <p class="description">{{ ticket.description }}</p>
+
+      <dl class="details-grid">
+        <div>
+          <dt>Category</dt>
+          <dd>{{ ticket.category | titlecase }}</dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>{{ ticket.location }}</dd>
+        </div>
+        <div>
+          <dt>Created</dt>
+          <dd>{{ ticket.createdAt | date: 'medium' }}</dd>
+        </div>
+        <div>
+          <dt>Assigned technician</dt>
+          <dd>
+            <ng-container *ngIf="ticket.assignedTo; else unassigned">
+              {{ assignedTechnicianName ?? 'Technician details unavailable' }}
+            </ng-container>
+            <ng-template #unassigned>Not assigned</ng-template>
+          </dd>
+        </div>
+      </dl>
+    </article>
+  </ng-container>
+
+  <ng-template #ticketNotFound>
+    <article class="details-card empty-state">
+      <h1>Ticket not found</h1>
+      <p>This ticket may not exist or may not belong to your account.</p>
+    </article>
+  </ng-template>
+</section>
